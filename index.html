@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hansard Hierarchy demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a clear, calm record of one engineering project, for a judge who scanned a code at a booth.
+   IDEA: the page reads like a Hansard outline: order of business > subject > speaker, each level its own colour.
+   PICTURE: the screen recording of the demo itself, large, at the top.
+   COLOUR: white paper and ink; violet, teal and amber are the three outline levels, used as the only accents.
+   TYPE: Space Grotesk for titles and figures, Inter for text. LAYOUT: one column, video first, figures, team. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181d,#eceef2);--soft:light-dark(#5b5f6a,#a9aeb8);
+  --line:light-dark(#e3e5ea,#2a2e35);--card:light-dark(#f6f6f3,#1b1e23);--v:light-dark(#6d28d9,#a78bfa);--t:light-dark(#0f766e,#2dd4bf);--a:light-dark(#b45309,#f59e0b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font:700 clamp(34px,5vw,52px)/1.05 'Space Grotesk',Inter,sans-serif;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font:700 24px/1.2 'Space Grotesk',Inter,sans-serif;margin:0 0 14px}
+.sub{color:var(--soft);margin:10px 0 0;font-size:17px}
+.levels{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.levels li{font-weight:700;font-size:14px;padding:5px 12px;border-radius:999px;color:#fff}
+.levels li:nth-child(1){background:var(--v)}.levels li:nth-child(2){background:var(--t)}.levels li:nth-child(3){background:var(--a)}
+.video{margin-top:22px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:16/9}
+.video video{display:block;width:100%;height:100%}
+.note{color:var(--soft);font-size:14px;margin:10px 0 0}
+.lead{font-size:18px;max-width:68ch;margin:0}
+.lead b{color:var(--t)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:22px}
+.fig{background:var(--card);border-radius:12px;padding:16px 18px;border-top:4px solid var(--t)}
+.fig:nth-child(3n+1){border-top-color:var(--v)}.fig:nth-child(3n){border-top-color:var(--a)}
+.fig b{display:block;font:700 clamp(28px,4vw,38px)/1.1 'Space Grotesk',Inter,sans-serif;white-space:nowrap}
+.fig span{display:block;color:var(--soft);font-size:15px;margin-top:4px}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.person{display:flex;gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:12px}
+.av{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 18px 'Space Grotesk',Inter,sans-serif}
+.person:nth-child(1) .av{background:var(--v)}.person:nth-child(2) .av{background:var(--t)}.person:nth-child(3) .av{background:var(--a)}
+.person b{display:block;font-size:16px}.person span{color:var(--soft);font-size:15px}
+.clips{display:grid;gap:26px}
+.clip{margin:0}.clip .video{margin-top:0}
+.clip figcaption{margin-top:9px;color:var(--soft);font-size:16px;max-width:75ch}.clip figcaption b{color:var(--ink)}
+.teamphoto{display:block;width:100%;height:auto;border-radius:12px;margin:0 0 14px;border:1px solid var(--line)}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+@media (prefers-reduced-motion:reduce){video{animation:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <h1>Hansard Hierarchy</h1>
+    <p class="sub">Automated PDF structure detection for parliamentary debates. Group 7, Semantic Architects. University of Ottawa, ELG 5902.</p>
+    <ul class="levels" aria-label="The three levels of a debate's outline"><li>Order of business</li><li>Subject</li><li>Speaker</li></ul>
+    <div class="video">
+      <video controls playsinline preload="metadata" poster="poster.jpg" src="all.mp4" aria-label="Screen recordings of the demo in four parts: rebuild, navigate, ask, search"></video>
+    </div>
+    <p class="note">Screen recordings of our live demo on a laptop, 2 and 3 December 2026, in four parts: rebuild, navigate, ask, search. No sound. The record is real: Legislative Assembly of Ontario, Hansard No. 80, 1 June 2026, 68 pages.</p>
+  </div>
+</header>
+<main>
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <h2>What it does</h2>
+      <p class="lead">An AI reader turns the PDF of a debate into text, but it mixes up the headings: in this sitting only 4 of 232 were at the right level. Each legislature publishes its own outline of the debate. Our engine lines the text up with that outline and rebuilds the headings: <b>231 of 232</b>. It never changes a word: 60,468 words in, the same 60,468 words out.</p>
+      <div class="figs">
+        <div class="fig"><b>6</b><span>legislatures: House of Commons, Ontario, Alberta, Nova Scotia, Manitoba, British Columbia</span></div>
+        <div class="fig"><b>3,000</b><span>transcripts, about; over 700,000 speaking turns</span></div>
+        <div class="fig"><b>99.3–99.9%</b><span>headings at the right level, on sittings the code had never seen</span></div>
+        <div class="fig"><b>0 of 54.5M</b><span>words lost or added, checked word by word in Manitoba and British Columbia</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <h2>The team</h2>
+      <img class="teamphoto" src="team.jpg" width="1536" height="1024" loading="lazy" alt="The three members of the team, in suits, standing side by side">
+      <div class="team">
+        <div class="person"><div class="av" aria-hidden="true">MS</div><div><b>Mir Salar Tizghadam Nazarlo</b><span>Technical Lead</span></div></div>
+        <div class="person"><div class="av" aria-hidden="true">AT</div><div><b>Alireza Talebzadeh Nouri</b><span>Lead Developer</span></div></div>
+        <div class="person"><div class="av" aria-hidden="true">OR</div><div><b>Omid Razani</b><span>Project Manager</span></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="band"><div class="wrap">Every number on this page comes from our own test runs on published parliamentary records. We show only what the legislatures publish.</div></footer>
+</body>
+</html>
